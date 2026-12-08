@@ -10,8 +10,9 @@ jobs:
     name: 🧪 Run Tests
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        ruby-version: ['3.3', '3.4', '4.0']
+        ruby-version: ['3.3', '3.4', '4.0', '4.1']
         gemfile: ['rails-8.1']
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/ci/gemfiles/${{ matrix.gemfile }}.gemfile
